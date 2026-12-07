@@ -476,7 +476,7 @@ export class SniperDuelEngine {
     for (let i = 0; i < n; i++) {
       const m = new THREE.Mesh(this.shardG[Math.floor(Math.random() * 3)], mat);
       m.position.copy(pos).add(new THREE.Vector3(rnd(-0.08, 0.08), rnd(-0.08, 0.08), 0)); m.castShadow = true;
-      m.scale.setScalar(rnd(0.8, 2.2));
+      m.scale.setScalar(mat === this.bloodM ? rnd(0.25, 0.7) : rnd(0.8, 2.2));
       this.scene.add(m);
       this.debris.push({ mesh: m, v: new THREE.Vector3(rnd(-2.5, 2.5), rnd(0.5, 4), vz * rnd(2, 6)), w: new THREE.Vector3(rnd(-12, 12), rnd(-12, 12), rnd(-12, 12)), life: rnd(2.5, 4) });
     }
