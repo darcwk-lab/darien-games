@@ -1,0 +1,50 @@
+.sd-root{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+.sd-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sd-hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 8px 0;pointer-events:none;color:#fff}
+.sd-left{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:4px;align-items:flex-start}
+.sd-right{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 8px);display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.sd-row{display:flex;gap:4px;align-items:flex-start}
+.sd-av{width:46px;height:46px;border:2px solid #fff;background:#cfe3f5;overflow:hidden;box-shadow:0 2px 4px #0005}
+.sd-medal{display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(#7cc6f0,#e9d9a8)}
+.sd-info{display:flex;flex-direction:column;gap:2px;min-width:96px}
+.sd-name{background:#4a5566d0;font-size:11px;font-weight:800;padding:2px 8px;text-align:right;letter-spacing:.3px}
+.sd-hp{position:relative;height:24px;background:#3b4350d0;border:1.5px solid #e9eef3}
+.sd-hp>div{height:100%;transition:width .6s ease,background .3s}
+.sd-hp>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;text-shadow:0 1px 2px #0008}
+.sd-kills{height:24px;background:#3b4350d0;border:1.5px solid #c8ced6;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.sd-status{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);background:#f4f6f8e8;color:#111;border:2px solid #cfd5dc;padding:6px 14px;text-align:center;min-width:150px;animation:sdpop .25s ease;box-shadow:0 2px 6px #0004}
+.sd-status b{display:block;font-size:13px;font-weight:900;letter-spacing:.5px}.sd-status small{font-size:11px;color:#444}
+@keyframes sdpop{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.sd-scope{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.sd-lens{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 36vmin,rgba(0,0,0,.28) 37.5vmin,rgba(0,0,0,.42) 100%)}
+.sd-cross-h{position:absolute;left:calc(50% - 37vmin);width:74vmin;top:50%;height:1.5px;background:#111;opacity:.85}
+.sd-cross-v{position:absolute;top:calc(50% - 37vmin);height:74vmin;left:50%;width:1.5px;background:#111;opacity:.85}
+.sd-dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:#e01818}
+.sd-ammo{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 64px);display:flex;gap:3px}
+.sd-ammo i{width:8px;height:28px;border-radius:4px 4px 1px 1px;background:linear-gradient(#c9a24a 0 30%,#8a8f6a 30%,#6b7050)}
+.sd-tip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none}
+.sd-tip small{font-weight:500;opacity:.85}
+.sd-fire{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 70px);width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 40% 35%,#ff6a4a,#c41a10);color:#fff;font-weight:900;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px #0007;touch-action:none}
+.sd-fire small{font-size:11px;font-weight:700}.sd-fire:active{transform:scale(.92)}
+.sd-hurt{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 30%,rgba(220,0,0,.55));animation:sdfade .45s ease forwards}
+@keyframes sdfade{from{opacity:1}to{opacity:0}}
+.sd-label{position:absolute;left:50%;top:30%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;animation:sdlabel .35s cubic-bezier(.2,1.6,.4,1)}
+.sd-label-ic{width:48px;height:48px;background:#1b1b1b;border:3px solid #fff;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;line-height:1}
+.sd-label b{color:#fff;font-size:22px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 0 #000,0 0 6px #000}
+.sd-label small{color:#ffe36b;font-size:14px;font-weight:800;text-shadow:0 1px 2px #000}
+.sd-label.hurt b{color:#ff5a4a}.sd-label.miss b{color:#cfd8e0}
+@keyframes sdlabel{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.sd-tools{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 66px);display:flex;flex-direction:column;gap:6px;z-index:3}
+.sd-scope ~ .sd-tools{top:calc(env(safe-area-inset-top) + 100px)}
+.sd-tool{width:34px;height:34px;border-radius:8px;background:#0006;color:#fff;border:1px solid #fff6;font-size:18px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0}
+.sd-modal{position:absolute;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:5}
+.sd-card{background:#fff;border-radius:18px;padding:20px;width:86%;max-width:340px;text-align:center;color:#222}
+.sd-card h2{margin:0 0 4px;font-size:26px}.sd-card p{margin:4px 0 12px;color:#555}
+.sd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
+.sd-stats div{background:#f1f4f7;border-radius:10px;padding:6px 2px;display:flex;flex-direction:column}.sd-stats b{font-size:18px}.sd-stats small{font-size:10px;color:#666}
+.sd-btn{background:linear-gradient(#4ade80,#16a34a);color:#fff;font-weight:900;border:none;border-radius:14px;padding:12px 22px;font-size:18px;box-shadow:0 3px 0 #0f7a36;cursor:pointer;width:100%}
+.sd-note{font-size:11px !important;color:#888 !important;margin-top:10px !important}
+.sd-label-ic i{position:relative;width:26px;height:26px;border:3px solid #fff;border-radius:50%;display:block}
+.sd-label-ic i::before,.sd-label-ic i::after{content:"";position:absolute;background:#fff}
+.sd-label-ic i::before{left:50%;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px}
+.sd-label-ic i::after{top:50%;left:-8px;right:-8px;height:3px;margin-top:-1.5px}

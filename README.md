@@ -34,3 +34,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 狙击对决 Sniper Duel（/games/sniper-duel）
+three.js 3D 回合制 1v1 狙击：敌人回合自动躲避，玩家回合开镜拖动瞄准、点 FIRE 开枪；子弹慢镜头 + X 光命中部位伤害；集装箱可被打穿。
+无倒计时、无体力、无广告，无限关卡（胜利后下一个对手更准一点），战绩存 localStorage。
+
+## 离线 / PWA
+`public/sw.js` 缓存所有页面和 `/_next/static` 资源，`app/manifest.ts` 提供安装清单。iPhone Safari：分享 → 添加到主屏幕。
