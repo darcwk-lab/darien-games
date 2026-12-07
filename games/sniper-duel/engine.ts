@@ -691,7 +691,7 @@ export class SniperDuelEngine {
       this.stats.streak = this.stats.streak; this.onStats(this.stats);
       // 自动躲回去（没有倒计时）
       this.push({ phase: "hide", status: "HIDE!", statusZh: "快躲起来！", label: null });
-      this.setCam("behind", new THREE.Vector3(1.6, 2.2, 2.4), new THREE.Vector3(0.6, 1.2, -12), 50, true);
+      this.setCam("behind", new THREE.Vector3(3.2, 2.6, 4.0), new THREE.Vector3(1.0, 1.1, -12), 50, true);
       p.targetCrouch = 1; p.targetAim = 0;
       await this.moveRoot(p.root, new THREE.Vector3(0, 0, -0.55), 600);
       await this.wait(300);
